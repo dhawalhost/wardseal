@@ -1,0 +1,22 @@
+name: Audit - Authorization Code Concurrency Test
+
+on:
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'internal/auth/**'
+      - '.github/workflows/audit-auth-concurrency.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  auth-concurrency-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run auth package tests
+        run: go test -count=1 ./internal/auth
